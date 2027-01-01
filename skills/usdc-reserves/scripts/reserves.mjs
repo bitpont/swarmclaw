@@ -25,7 +25,7 @@ async function readReserve(network, amount, request) {
     if (resource !== 'aave.reserve' || state !== 'available' || freshness !== 'observed' ||
         !Number.isSafeInteger(data.blockTimestampMs) || age < -30000 || age > 300000 ||
         data.chainId !== chain || data.asset.toLowerCase() !== asset || data.pool.toLowerCase() !== pool ||
-        data.decimals !== 6 || !Number.isFinite(data.apy) || typeof data.liquidity !== 'string' ||
+        data.decimals !== 6 || !Number.isFinite(data.apy) || data.apy < 0 || typeof data.liquidity !== 'string' ||
         !/^\d{1,78}$/.test(data.liquidity) ||
         ![data.active, data.frozen, data.paused].every(flag => typeof flag === 'boolean')) {
       return { network, status: 'unverified' }

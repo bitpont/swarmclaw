@@ -29,8 +29,8 @@ test('compares exact micro-USDC locally, preserving flags and independent result
   assert.equal((await compare(['9007199254.740993'], request))[1].liquidityAtLeastAmount, false)
 })
 
-test('rejects stale blocks, wrong markets and malformed amounts', async () => {
-  for (const fields of [{ blockTimestampMs: 1 }, { chainId: 1 }, { asset: 'other' }, { liquidity: '1.2' }]) {
+test('rejects stale blocks, wrong markets, negative rates and malformed amounts', async () => {
+  for (const fields of [{ blockTimestampMs: 1 }, { chainId: 1 }, { asset: 'other' }, { liquidity: '1.2' }, { apy: -1 }]) {
     const [, base] = await compare([], async () => sample(fields))
     assert.deepEqual(base, { network: 'base', status: 'unverified' })
   }
